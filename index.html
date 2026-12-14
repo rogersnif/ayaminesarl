@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+
+    
+
+    <!-- CSS FILES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+
+    <link href="css/bootstrap-icons.css" rel="stylesheet" />
+
+    <link href="css/tooplate-clean-work.css" rel="stylesheet" />
+
+    <!--
+
+Tooplate 2132 Clean Work
+
+https://www.tooplate.com/view/2132-clean-work
+
+Free Bootstrap 5 HTML Template
+
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+
+<!-- Framer Motion -->
+<script src="https://unpkg.com/framer-motion@11.11.17/dist/framer-motion.js"></script>
+
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #043046;
+  color: #043046;
+  font-family: 'DM Sans', sans-serif;
+}
+.textP{color: #999;
+  max-width: 400px;
+  line-height: 1.8;
+  font-size: 14px;}
+
+.header {
+  height: 85px;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #292929;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 700;
+  color: white;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+.logo span { color: #d9a66c; }
+
+.header p, .eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #888;
+}
+
+.explore {
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.hero {
+  padding: 110px 7% 100px;
+}
+
+.hero h1 {
+  font-size: clamp(55px, 9vw, 115px);
+  line-height: .98;
+  letter-spacing: -7px;
+  margin: 25px 0;
+}
+
+.hero h1 span {
+  font-family: 'Playfair Display', serif;
+  color: #d9a66c;
+  font-style: italic;
+}
+
+.hero-text {
+  color: #999;
+  max-width: 400px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.gallery-section {
+  padding: 30px 7% 120px;
+}
+
+.gallery-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 40px;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.gallery-heading h2 {
+  font-size: 30px;
+  margin-top: 12px;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filters button {
+  background: transparent;
+  border: 1px solid #393939;
+  color: #aaa;
+  padding: 10px 18px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.filters button:hover,
+.filters button.active {
+  background: #d9a66c;
+  color: #101010;
+  border-color: #d9a66c;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 260px;
+  gap: 18px;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.gallery-item.tall { grid-row: span 2; }
+.gallery-item.wide { grid-column: span 2; }
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .8s cubic-bezier(.2,.7,.2,1);
+  filter: brightness(.8);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1);
+  filter: brightness(.6);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  padding: 25px;
+  background: linear-gradient(transparent, rgba(0,0,0,.7));
+  opacity: 0;
+  transition: .4s;
+}
+
+.gallery-item:hover .overlay { opacity: 1; }
+
+.overlay span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #d9a66c;
+}
+
+.overlay h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  margin-top: 8px;
+}
+
+.gallery-item.hidden { display: none; }
+
+footer {
+  padding: 35px 7%;
+  border-top: 1px solid #292929;
+  display: flex;
+  justify-content: space-between;
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+footer a {
+  color: white;
+  text-decoration: none;
+}
+
+/* LIGHTBOX */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.96);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+}
+
+.lightbox.show { display: flex; }
+
+.lightbox img {
+  max-width: 85%;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+.lightbox button {
+  position: absolute;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 35px;
+  cursor: pointer;
+}
+
+.close { top: 25px; right: 35px; }
+.prev { left: 30px; }
+.next { right: 30px; }
+
+#lightbox-caption {
+  position: absolute;
+  bottom: 20px;
+  color: #ccc;
+  font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+  .header p { display: none; }
+
+  .hero { padding: 85px 6%; }
+
+  .hero h1 { letter-spacing: -3px; }
+
+  .gallery-section { padding: 20px 5% 70px; }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 200px;
+    gap: 10px;
+  }
+
+  .gallery-item.wide { grid-column: span 2; }
+
+  .gallery-heading h2 { font-size: 24px; }
+
+  .overlay {
+    opacity: 1;
+    padding: 12px;
+  }
+
+  .overlay h3 { font-size: 17px; }
+
+  .lightbox { padding: 20px; }
+  .lightbox img { max-width: 100%; }
+}
+
+@media(max-width: 450px) {
+  .gallery {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 260px;
+  }
+
+  .gallery-item.wide { grid-column: span 1; }
+  .gallery-item.tall { grid-row: span 1; }
+
+  footer {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+</style>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.whatsapp-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 9999;
+}
+
+/* Main button */
+.whatsapp-main {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #25D366;
+    color: white;
+    border: none;
+    font-size: 32px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(37,211,102,0.4);
+    transition: 0.3s ease;
+}
+
+.whatsapp-main:hover {
+    transform: scale(1.1);
+}
+
+/* Contact buttons */
+.whatsapp-options {
+    position: absolute;
+    bottom: 80px;
+    right: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+}
+
+.whatsapp-options.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.whatsapp-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 12px 18px;
+    border-radius: 30px;
+    text-decoration: none;
+    color: #222;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+    transition: 0.3s ease;
+}
+
+.whatsapp-option:hover {
+    transform: translateX(-7px);
+    background: #eafff0;
+}
+
+.whatsapp-option span {
+    background: #25D366;
+    color: white;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+/* Icon rotation */
+.whatsapp-main.active {
+    transform: rotate(45deg);
+    background: #128C7E;
+}
+
+</style>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12 col-12 d-flex flex-wrap">
+            <!-- <p class="d-flex me-4 mb-0">
+              <i class="bi-house-fill me-2"></i>
+              Services miniers complets
+            </p> -->
+
+            <p class="d-flex d-lg-block d-md-block d-none me-4 mb-0">
+              <i class="bi-clock-fill me-2"></i>
+              <strong class="me-2">Lun - Ven</strong>  08h00 - 17h30
+            </p>
+
+            <!-- <p class="site-header-icon-wrap text-white d-flex mb-0 ms-auto">
+              <i class="site-header-icon bi-whatsapp me-2"></i>
+
+              <a href="tel: 110-220-9800" class="text-white"> +243 894 868 457 </a> 
+              
+            </p> -->
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img src="images/logo.png" class="logo img-fluid" alt="" />
+
+          <!-- <span class="ms-2">Clean Work</span> -->
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html">Accueil</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#intro-section">À propos de nous</a>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#section_5"
+                id="navbarLightDropdownMenuLink"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                >Nos services</a
+              >
+
+              <ul
+                class="dropdown-menu dropdown-menu-light"
+                aria-labelledby="navbarLightDropdownMenuLink"
+              >
+                <li>
+                  <a class="dropdown-item" href="#geo">Géologie</a>
+                </li>
+
+                <li>
+                  <a class="dropdown-item" href="#forage"
+                    >Forage</a
+                  >
+                </li>
+
+                
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+
+            <!-- <li class="nav-item ms-3">
+              <a
+                class="nav-link custom-btn custom-border-btn custom-btn-bg-white btn"
+                href="#"
+                >Get started</a
+              >
+            </li> -->
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section
+        class="hero-section hero-section-full-height d-flex justify-content-center align-items-center"
+      >
+        <div class="section-overlay"></div>
+
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-7 col-12 text-center mx-auto">
+              <h1 class="cd-headline rotate-1 text-white mb-4 pb-2">
+                
+                <span>Spécialiste en </span>
+                <span class="cd-words-wrapper">
+                  <b class="is-visible">construction</b>
+                  <b>Géologie</b>
+                  <b>Forage</b>
+                  <b>Genie Civil</b>
+                 
+
+
+
+                </span>
+              </h1>
+
+              <!-- <a
+                class="custom-btn btn button button--atlas smoothscroll me-3"
+                href="#intro-section"
+              >
+                <span>Introduction</span>
+
+                <div class="marquee" aria-hidden="true">
+                  <div class="marquee__inner">
+                    <span>Introduction</span>
+                    <span>Introduction</span>
+                    <span>Introduction</span>
+                    <span>Introduction</span>
+                  </div>
+                </div>
+              </a> -->
+
+              <!-- <a
+                class="custom-btn custom-border-btn custom-btn-bg-white btn button button--pan smoothscroll"
+                href="#services-section"
+              >
+                <span>Services</span>
+              </a> -->
+            </div>
+          </div>
+        </div>
+
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+          <path
+            fill="#ffffff"
+            fill-opacity="1"
+            d="M0,224L40,229.3C80,235,160,245,240,250.7C320,256,400,256,480,240C560,224,640,192,720,176C800,160,880,160,960,138.7C1040,117,1120,75,1200,80C1280,85,1360,139,1400,165.3L1440,192L1440,320L1400,320C1360,320,1280,320,1200,320C1120,320,1040,320,960,320C880,320,800,320,720,320C640,320,560,320,480,320C400,320,320,320,240,320C160,320,80,320,40,320L0,320Z"
+          ></path>
+        </svg>
+      </section>
+
+      <section class="intro-section" id="intro-section">
+        <div class="container">
+          <div class="row justify-content-lg-center align-items-center">
+            <div class="col-lg-6 col-12">
+              <h2 class="mb-4">
+                À propos de nous
+                <br />
+                
+              </h2>
+
+              <p class="textP">
+               <b style="color: deepskyblue;">Nous  </b> AYAMINE SARL est une entreprise spécialisée principalement dans le domaine de la construction, intervenant dans la réalisation de projets de bâtiments et de travaux de génie civil. Forte de plusieurs projets réalisés dans les secteurs public et privé, l'entreprise met son savoir-faire et son expertise au service de ses clients.
+
+Basée à Lubumbashi, dans la province du Haut-Katanga, en République démocratique du Congo, AYAMINE SARL propose également des services dans les domaines minier et géologique, ainsi que dans la fourniture d'équipements et de matériels.
+              </p>
+              <p class="textP">
+             Grâce à une équipe qualifiée, une expertise technique aprouvée et des moyens opérationnels adaptés, l'entreprise s'engage à fournir des prestations de qualité, dans le respect des exigences techniques, des normes de sécurité et des principes de protection de l'environnement.
+              </p>
+            </div>
+
+            <div class="col-lg-6 col-12 custom-block-wrap">
+              <img
+                src="images/male-wearing-apron-female-white-t-shirt-smiling-broadly-being-glad-clean.png"
+                class="img-fluid"
+              />
+
+              <div class="custom-block d-flex flex-column" >
+                <h6 class="text-white mb-3">
+                  Besoin d’aide ? <br />
+                  Veuillez nous appeler
+                </h6>
+
+                <p class="d-flex mb-0">
+                  <i class="bi-telephone-fill custom-icon me-2"></i>
+
+                  <a href="tel: 110-220-9800"> +243 894 868 457  </a>
+                
+
+                </p>
+                <p class="d-flex mb-0">
+                  <i class="bi-telephone-fill custom-icon me-2"></i>
+
+                  <a href="tel: 110-220-9800"> +243 834 758 453  </a>
+                
+
+                </p><p class="d-flex mb-0">
+                  <i class="bi-telephone-fill custom-icon me-2"></i>
+
+                  <a href="tel: 110-220-9800"> +243 993 311 166  </a>
+                
+
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section
+        class="services-section section-padding section-bg"
+        id="services-section"
+      >
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-12 col-12">
+              <h2 class="mb-4">NOS SERVICES</h2>
+            </div>
+
+            <div class="col-lg-6 col-12" id="geo">
+              <div class="services-thumb">
+                <div class="row">
+                  <div class="col-lg-5 col-md-5 col-12">
+                    <div class="services-image-wrap">
+                      <!-- <a href="services-detail.html">
+                        <img
+                          src="images/services/geo1.jpg"
+                          class="services-image img-fluid"
+                          alt=""
+                        /> -->
+                        <a href="#" onclick="return false;">
+                        <img
+                          src="images/services/construction2.jpg"
+                          class="services-image img-fluid"
+                          alt=""
+                        />
+                        <img
+                          src="images/services/construction.jpg"
+                          class="services-image services-image-hover img-fluid"
+                          alt=""
+                        />
+
+                        <div class="services-icon-wrap">
+                          <div
+                            class="d-flex justify-content-between align-items-center"
+                          >
+                           
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+
+                  <div
+                    class="col-lg-7 col-md-7 col-12 d-flex align-items-center"
+                  >
+                    <div class="services-info mt-4 mt-lg-0 mt-md-0">
+                      <h4 class="services-title mb-1 mb-lg-2">
+                        <!-- <a
+                          class="services-title-link"
+                          href="services-detail.html"
+                          >Études géologiques et géotechniques</a
+                        > -->
+
+                        <a
+                          class="services-title-link"
+                          href=""
+                          >Construction</a
+                        >
+                      </h4>
+
+                      <p class="textP">
+                     Réalisation de travaux de construction dans les secteurs public et privé, incluant la construction, la rénovation et l’aménagement de bâtiments et d’infrastructures.
+                      </p>
+
+                       <div class="d-flex flex-wrap align-items-center">
+                        
+
+                      
+                         <!-- <a
+                          href=""
+                          class="custom-btn btn button button--atlas mt-2 ms-auto"
+                        >
+                              <span>En savoir plus</span>
+                         
+                          <div class="marquee" aria-hidden="true">
+                            <div class="marquee__inner">
+                              <span>En savoir plus</span>
+                              <span>En savoir plus</span>
+                              <span>En savoir plus</span>
+                              <span>En savoir plus</span>
+
+                             
+                            </div>
+                          </div>
+                        </a> -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+ 
+            <div class="col-lg-6 col-12" id="forage">
+              <div class="services-thumb">
+                <div class="row">
+                  <div class="col-lg-5 col-md-5 col-12">
+                    <div class="services-image-wrap">
+                      <!-- <a href="services-detail.html">
+                        <img
+                          src="images/services/forage1.jpg"
+                          class="services-image img-fluid"
+                          alt=""
+                        /> -->
+
+                         <a href="#" onclick="return false;">
+                        <img
+                          src="images/services/forage1.jpg"
+                          class="services-image img-fluid"
+                          alt=""
+                        />
+                        <img
+                          src="images/services/forage.jpg"
+                          class="services-image services-image-hover img-fluid"
+                          alt=""
+                        />
+
+                        <div class="services-icon-wrap">
+                          <div
+                            class="d-flex justify-content-between align-items-center"
+                          >
+                            
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+
+                  <div
+                    class="col-lg-7 col-md-7 col-12 d-flex align-items-center"
+                  >
+                    <div class="services-info mt-4 mt-lg-0 mt-md-0">
+                      <h4 class="services-title mb-1 mb-lg-2">
+                        <a
+                          class="services-title-link"
+                          href=""
+                          >Service de forage</a
+                        >
+                      </h4>
+
+                      <p class="textP">
+                        Réalisation de forages carottés et destructifs avec supervision complète des opérations et description géologique des carottes.
+Interventions menées dans le strict respect des normes HSE, garantissant sécurité, fiabilité et conformité des travaux.
+                      </p>
+
+                      <div class="d-flex flex-wrap align-items-center">
+                       
+
+                        <!-- <a
+                          href="services-detail.html"
+                          class="custom-btn btn button button--atlas mt-2 ms-auto"
+                        > -->
+                          <!-- <a
+                          href=""
+                          class="custom-btn btn button button--atlas mt-2 ms-auto"
+                        >
+                              <span>En savoir plus</span>
+                          
+
+                          <div class="marquee" aria-hidden="true">
+                            <div class="marquee__inner">
+                              <span>En savoir plus</span>
+                              <span>En savoir plus</span>
+                              <span>En savoir plus</span>
+                              <span>En savoir plus</span>
+                            </div>
+                          </div>
+                        </a> -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+
+
+
+
+             <div class="container">
+          <div class="row">
+            <div class="col-lg-12 col-12">
+              <h2 class="mb-4">NOS SERVICES</h2>
+            </div>
+
+            <div class="col-lg-6 col-12" id="geo">
+              <div class="services-thumb">
+                <div class="row">
+                  <div class="col-lg-5 col-md-5 col-12">
+                    <div class="services-image-wrap">
+                      <!-- <a href="services-detail.html">
+                        <img
+                          src="images/services/geo1.jpg"
+                          class="services-image img-fluid"
+                          alt=""
+                        /> -->
+                        <a href="#" onclick="return false;">
+                        <img
+                          src="images/services/geo2.jpg"
+                          class="services-image img-fluid"
+                          alt=""
+                        />
+                        <img
+                          src="images/services/geo1.jpg"
+                          class="services-image services-image-hover img-fluid"
+                          alt=""
+                        />
+
+                        <div class="services-icon-wrap">
+                          <div
+                            class="d-flex justify-content-between align-items-center"
+                          >
+                           
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+
+                  <div
+                    class="col-lg-7 col-md-7 col-12 d-flex align-items-center"
+                  >
+                    <div class="services-info mt-4 mt-lg-0 mt-md-0">
+                      <h4 class="services-title mb-1 mb-lg-2">
+                        <!-- <a
+                          class="services-title-link"
+                          href="services-detail.html"
+                          >Études géologiques et géotechniques</a
+                        > -->
+
+                        <a
+                          class="services-title-link"
+                          href=""
+                          >Études géologiques et géotechniques</a
+                        >
+                      </h4>
+
+                      <p class="textP">
+                        Nous réalisons des études géologiques et géotechniques complètes pour analyser le sous-sol, évaluer les propriétés des terrains et assurer la stabilité, la sécurité et la durabilité des projets.
+                      </p>
+
+                       <div class="d-flex flex-wrap align-items-center">
+                        
+
+                      
+                         <!-- <a
+                          href=""
+                          class="custom-btn btn button button--atlas mt-2 ms-auto"
+                        >
+                              <span>En savoir plus</span>
+                         
+                          <div class="marquee" aria-hidden="true">
+                            <div class="marquee__inner">
+                              <span>En savoir plus</span>
+                              <span>En savoir plus</span>
+                              <span>En savoir plus</span>
+                              <span>En savoir plus</span>
+
+                             
+                            </div>
+                          </div>
+                        </a> -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+ 
+            <div class="col-lg-6 col-12" id="forage">
+              <div class="services-thumb">
+                <div class="row">
+                  <div class="col-lg-5 col-md-5 col-12">
+                    <div class="services-image-wrap">
+                      <!-- <a href="services-detail.html">
+                        <img
+                          src="images/services/forage1.jpg"
+                          class="services-image img-fluid"
+                          alt=""
+                        /> -->
+
+                         <a href="#" onclick="return false;">
+                        <img
+                          src="images/services/pump.jfif"
+                          class="services-image img-fluid"
+                          alt=""
+                        />
+                        <img
+                          src="images/services/pump2.jfif"
+                          class="services-image services-image-hover img-fluid"
+                          alt=""
+                        />
+
+                        <div class="services-icon-wrap">
+                          <div
+                            class="d-flex justify-content-between align-items-center"
+                          >
+                            
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+
+                  <div
+                    class="col-lg-7 col-md-7 col-12 d-flex align-items-center"
+                  >
+                    <div class="services-info mt-4 mt-lg-0 mt-md-0">
+                      <h4 class="services-title mb-1 mb-lg-2">
+                        <a
+                          class="services-title-link"
+                          href=""
+                          >Fourniture</a
+                        >
+                      </h4>
+
+                      <p class="textP">
+                        Nous fournissons des équipements miniers, des équipements de protection individuelle (EPI), du matériel professionnel ainsi que du mobilier de bureau, adaptés aux besoins des entreprises et institutions publiques et privées.
+                      </p>
+
+                      <div class="d-flex flex-wrap align-items-center">
+                       
+
+                        <!-- <a
+                          href="services-detail.html"
+                          class="custom-btn btn button button--atlas mt-2 ms-auto"
+                        > -->
+                          <!-- <a
+                          href=""
+                          class="custom-btn btn button button--atlas mt-2 ms-auto"
+                        >
+                              <span>En savoir plus</span>
+                          
+
+                          <div class="marquee" aria-hidden="true">
+                            <div class="marquee__inner">
+                              <span>En savoir plus</span>
+                              <span>En savoir plus</span>
+                              <span>En savoir plus</span>
+                              <span>En savoir plus</span>
+                            </div>
+                          </div>
+                        </a> -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+
+
+
+
+<header class="header">
+  <a href="#" class="logo" style="color: #00b6fd">GALERIE<span>.</span></a>
+ 
+  <a href="#gallery" class="explore">Découvrir nos projets ↗</a>
+</header>
+
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+  
+  <h1>
+    Construire<br>
+    <span>l'avenir.</span>
+  </h1>
+
+ 
+</section>
+
+
+ <!-- PROJECT GALLERY -->
+
+
+
+
+<!-- PROJECT GALLERY -->
+<section class="gallery-section" id="gallery">
+
+  <div class="gallery-heading">
+    <div>
+      <p class="eyebrow">NOS RÉALISATIONS</p>
+      <h2 style="color: #00b5fd4d;">Des projets qui parlent d'eux-mêmes.</h2>
+    </div>
+  </div>
+   <div class="filters">
+      <div class="active" data-filter="all">projets encours >></div>
+     
+    </div>
+
+  <div class="gallery">
+
+    <!-- PROJECT 01 -->
+    <div class="gallery-item tall" data-category="construction">
+      <img src="images/ga1.jpg" alt="Construction de maison moderne">
+    </div>
+
+    <!-- PROJECT 02 -->
+    <div class="gallery-item" data-category="architecture">
+      <img src="images/ga1.jpg" alt="Architecture contemporaine">
+    </div>
+
+    <!-- PROJECT 03 -->
+    <div class="gallery-item" data-category="construction">
+      <img src="images/ga2.jpg" alt="Construction immeuble">
+    </div>
+
+    <!-- PROJECT 04 -->
+    <div class="gallery-item wide" data-category="infrastructure">
+      <img src="images/ga3.jpg" alt="Projet architectural">
+    </div>
+
+    <!-- PROJECT 05 -->
+    <div class="gallery-item" data-category="renovation">
+      <img src="images/ga4.jpg" alt="Rénovation intérieure">
+    </div>
+
+    <!-- PROJECT 06 -->
+    <div class="gallery-item tall" data-category="construction">
+      <img src="images/ga6.jpg" alt="Maison de luxe">
+    </div>
+
+    <!-- PROJECT 07 -->
+    <div class="gallery-item" data-category="renovation">
+      <img src="images/ga5.jpg" alt="Aménagement intérieur">
+    </div>
+
+    <!-- PROJECT 08 -->
+    <div class="gallery-item" data-category="architecture">
+      <img src="images/ga7.jpg" alt="Design architectural">
+    </div>
+
+    <!-- PROJECT 09 -->
+    <div class="gallery-item wide" data-category="construction">
+      <img src="images/ga8.jpg" alt="Projet de construction moderne">
+    </div>
+
+    <!-- PROJECT 10 -->
+    <div class="gallery-item tall" data-category="architecture">
+      <img src="images/ga9.jpg" alt="Architecture et conception moderne">
+    </div>
+
+    <!-- PROJECT 11 -->
+    <div class="gallery-item" data-category="renovation">
+      <img src="images/ga10.jpg" alt="Projet de rénovation">
+    </div>
+
+    <!-- PROJECT 12 -->
+    <div class="gallery-item" data-category="infrastructure">
+      <img src="images/ga11.jpg" alt="Projet d'infrastructure">
+    </div>
+
+  </div>
+</section>
+
+
+
+<div class="lightbox" id="lightbox">
+  <button class="close">&times;</button>
+  <button class="prev">←</button>
+  <img src="" id="lightbox-img" alt="Selected gallery image">
+  <button class="next">→</button>
+  <p id="lightbox-caption"></p>
+</div>
+
+
+
+ <section class="contact-section section-padding" id="contact">
+                <div class="container">
+                    <div class="row">
+
+                        <div class="col-lg-5 col-12 me-auto mb-lg-0 mb-5">
+                            <h2 class="my-3">Nous sommes à votre disposition</h2>
+
+                            <p class="textP">Leader dans les domaines de la géologie, de la géotechnique, du forage et bien plus encore</p>
+
+                            <div class="contact-info bg-white shadow-lg">
+                                <h3 style="color: #101010;">Informations de contact</h3>
+
+                                <!-- <h5 class="d-flex mt-3 mb-3">
+                                    <i class="bi-geo-alt-fill custom-icon me-3"></i>
+                                    Place pour adrress 
+                                </h5> -->
+
+                                <h5 class="d-flex mb-3">
+                                    <i class="bi-telephone-fill custom-icon me-1"></i>
+
+                                    <a class="textP" href="tel: +243 894 868 457 ">
+                                        +243 894 868 457 
+                                    </a>
+                                </h5>
+                                        <h5 class="d-flex mb-3">
+                                    <i class="bi-telephone-fill custom-icon me-1"></i>
+
+                                    <a class="textP" href="tel: +243 894 868 457 ">
+                                        +243 834 758 453 
+                                    </a>
+                                </h5>        <h5 class="d-flex mb-3">
+                                    <i class="bi-telephone-fill custom-icon me-1"></i>
+
+                                    <a  class="textP" href="tel: +243 894 868 457 ">
+                                         +243 993 331 166
+                                    </a>
+                                </h5>
+
+                                <h5 class="d-flex">
+                                    <i class="bi-envelope-fill custom-icon me-1"></i>
+
+                                    <a href="mailto:info@company.com">
+                                        info@ayamine.com
+                                    </a>
+                                </h5>
+                            </div>
+
+
+
+                            <div class="whatsapp-container">
+
+    <!-- Contact options -->
+    <div class="whatsapp-options" id="whatsappOptions">
+
+        <a href="https://wa.me/+243 894 868 457 "
+           class="whatsapp-option" target="_blank">
+            <span>✆</span> Mrs Ramazani
+        </a>
+
+        <a href="https://wa.me/+243 834 758 453 "
+           class="whatsapp-option" target="_blank">
+            <span>✆</span> Mrs Joel
+        </a>
+
+        <a href="https://wa.me/+243 993 331 166"
+           class="whatsapp-option" target="_blank">
+            <span>✆</span> Mrs Etienne
+        </a>
+
+    </div>
+
+    <!-- Main WhatsApp button -->
+    <button class="whatsapp-main" id="whatsappBtn">
+        ☎
+    </button>
+
+</div>
+
+                        </div>
+
+                        <div class="col-lg-6 col-12" style="background-image: url('images/contact.jpg');background-size: cover; 
+            background-position: center; ">
+                            <!-- <form class="custom-form consulting-form bg-white shadow-lg mb-5 mb-lg-0" action="#" method="post" role="form">
+                                <div class="consulting-form-header d-flex align-items-center">
+                                    <h3 class="mb-4">Get a Free Quotation</h3>
+                                </div>
+
+                                <div class="consulting-form-body">
+                                    <div class="row">
+                                        <div class="col-lg-6 col-md-6 col-12">
+                                            <input type="text" name="volunteer-name" id="volunteer-name" class="form-control" placeholder="John Walker" required>
+                                        </div>
+
+                                        <div class="col-lg-6 col-md-6 col-12">
+                                            <input type="email" name="volunteer-email" id="volunteer-email" pattern="[^ @]*@[^ @]*" class="form-control" placeholder="yours@gmail.com" required>
+                                        </div>
+                                    </div>
+
+                                    <select class="form-select form-control" name="job-salary" id="job-salary" aria-label="Default select example">
+                                        <option selected>Service Type</option>
+                                        <option value="1">House cleaning</option>
+                                        <option value="2">Car washing</option>
+                                        <option value="2">Office cleaning</option>
+                                        <option value="2">Factory cleaning</option>
+                                    </select>
+
+                                    <textarea name="volunteer-message" rows="3" class="form-control" id="volunteer-message" placeholder="Comment (Optional)"></textarea>
+
+                                    <div class="col-lg-6 col-md-10 col-8 mx-auto">
+                                        <button type="submit" class="form-control">Submit Request</button>
+                                    </div>
+                                </div>
+                            </form> -->
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+
+
+
+
+
+
+
+
+<!-- 
+            <div class="col-lg-6 col-12">
+              <div class="services-thumb mb-lg-0">
+                <div class="row">
+                  <div class="col-lg-5 col-md-5 col-12">
+                    <div class="services-image-wrap">
+                      <a href="services-detail.html">
+                        <img
+                          src="images/services/man-polishing-car-inside-car-service.jpg"
+                          class="services-image img-fluid"
+                          alt=""
+                        />
+                        <img
+                          src="images/services/man-polishing-car-inside.jpg"
+                          class="services-image services-image-hover img-fluid"
+                          alt=""
+                        />
+
+                        <div class="services-icon-wrap">
+                          <div
+                            class="d-flex justify-content-between align-items-center"
+                          >
+                            <p class="text-white mb-0">
+                              <i class="bi-cash me-2"></i>
+                              $240
+                            </p>
+
+                            <p class="text-white mb-0">
+                              <i class="bi-clock-fill me-2"></i>
+                              2 hrs
+                            </p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+
+                  <div
+                    class="col-lg-7 col-md-7 col-12 d-flex align-items-center"
+                  >
+                    <div class="services-info mt-4 mt-lg-0 mt-md-0">
+                      <h4 class="services-title mb-1 mb-lg-2">
+                        <a
+                          class="services-title-link"
+                          href="services-detail.html"
+                          >Car Washing</a
+                        >
+                      </h4>
+
+                      <p>
+                        Best Cleaning Service Provider Ipsum dolor sit
+                        consectetur kengan
+                      </p>
+
+                      <div class="d-flex flex-wrap align-items-center">
+                        <div class="reviews-icons">
+                          <i class="bi-star-fill"></i>
+                          <i class="bi-star-fill"></i>
+                          <i class="bi-star-fill"></i>
+                          <i class="bi-star-fill"></i>
+                          <i class="bi-star-fill"></i>
+                        </div>
+
+                        <a
+                          href="services-detail.html"
+                          class="custom-btn btn button button--atlas mt-2 ms-auto"
+                        >
+                          <span>Learn More</span>
+
+                          <div class="marquee" aria-hidden="true">
+                            <div class="marquee__inner">
+                              <span>Learn More</span>
+                              <span>Learn More</span>
+                              <span>Learn More</span>
+                              <span>Learn More</span>
+                            </div>
+                          </div>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 col-12">
+              <div class="services-thumb mb-lg-0">
+                <div class="row">
+                  <div class="col-lg-5 col-md-5 col-12">
+                    <div class="services-image-wrap">
+                      <a href="services-detail.html">
+                        <img
+                          src="images/services/professional-industrial-cleaner-protective-uniform-cleaning-floor-food-processing-plant.jpg"
+                          class="services-image img-fluid"
+                          alt=""
+                        />
+                        <img
+                          src="images/services/close-up-mop-cleaning-industrial-plant-floor.jpg"
+                          class="services-image services-image-hover img-fluid"
+                          alt=""
+                        />
+
+                        <div class="services-icon-wrap">
+                          <div
+                            class="d-flex justify-content-between align-items-center"
+                          >
+                            <p class="text-white mb-0">
+                              <i class="bi-cash me-2"></i>
+                              $6,800
+                            </p>
+
+                            <p class="text-white mb-0">
+                              <i class="bi-clock-fill me-2"></i>
+                              30 hrs
+                            </p>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+
+                  <div
+                    class="col-lg-7 col-md-7 col-12 d-flex align-items-center"
+                  >
+                    <div class="services-info mt-4 mt-lg-0 mt-md-0">
+                      <h4 class="services-title mb-1 mb-lg-2">
+                        <a
+                          class="services-title-link"
+                          href="services-detail.html"
+                          >Factory Cleaning</a
+                        >
+                      </h4>
+
+                      <p>
+                        Best Cleaning Service Provider Ipsum dolor sit
+                        consectetur kengan
+                      </p>
+
+                      <div class="d-flex flex-wrap align-items-center">
+                        <div class="reviews-icons">
+                          <i class="bi-star-fill"></i>
+                          <i class="bi-star-fill"></i>
+                          <i class="bi-star-fill"></i>
+                          <i class="bi-star-fill"></i>
+                          <i class="bi-star"></i>
+                        </div>
+
+                        <a
+                          href="services-detail.html"
+                          class="custom-btn btn button button--atlas mt-2 ms-auto"
+                        >
+                          <span>Learn More</span>
+
+                          <div class="marquee" aria-hidden="true">
+                            <div class="marquee__inner">
+                              <span>Learn More</span>
+                              <span>Learn More</span>
+                              <span>Learn More</span>
+                              <span>Learn More</span>
+                            </div>
+                          </div>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section> -->
+
+     
+
+<section class="testimonial-section section-padding section-bg">
+  <div class="section-overlay"></div>
+
+  <div class="container">
+    <div class="row">
+
+      <div class="col-lg-12 col-12 text-center">
+        <h2 class="text-white mb-4">Clients satisfaits</h2>
+      </div>
+
+      <!-- CLIENT 1 - MAN -->
+      <div class="col-lg-4 col-12">
+        <div class="featured-block">
+          <div class="d-flex align-items-center mb-3">
+            <img
+              src="https://images.unsplash.com/photo-1628149329516-4b85b2225c5b?auto=format&fit=crop&w=400&h=400&q=85"
+              class="avatar-image img-fluid"
+              alt="Portrait of African man"
+              loading="lazy"
+            />
+
+            <div class="ms-3">
+              <h4 class="mb-0">Jean-Marc Ilunga</h4>
+              <div class="reviews-icons mb-1">
+                <i class="bi-star-fill"></i>
+                <i class="bi-star-fill"></i>
+                <i class="bi-star-fill"></i>
+                <i class="bi-star-fill"></i>
+                <i class="bi-star-fill"></i>
+              </div>
+            </div>
+          </div>
+
+          <p class="textP">
+            « Nous avons été très satisfaits de la qualité des services fournis par AYAMINE SARL. Leur équipe a fait preuve de professionnalisme, de sérieux et d'un grand engagement tout au long de notre collaboration. »
+          </p>
+        </div>
+      </div>
+
+      <!-- CLIENT 2 - MAN -->
+      <div class="col-lg-4 col-12">
+        <div class="featured-block">
+          <div class="d-flex align-items-center mb-3">
+            <img
+              src="https://images.squarespace-cdn.com/content/v1/640aa9ccd1b89432e00d9310/d04e4843-ca69-4c91-b9b3-65f25336328c/9FF6C859-D36F-4D73-BA55-230228ACD8C4_1_105_c.jpeg"
+              class="avatar-image img-fluid"
+              alt="Portrait of mature African man"
+              loading="lazy"
+            />
+
+            <div class="ms-3">
+              <h4 class="mb-0">Patrick Mbuyi</h4>
+              <div class="reviews-icons mb-1">
+                <i class="bi-star-fill"></i>
+                <i class="bi-star-fill"></i>
+                <i class="bi-star-fill"></i>
+                <i class="bi-star-fill"></i>
+                <i class="bi-star-fill"></i>
+              </div>
+            </div>
+          </div>
+
+          <p class="textP">
+            « AYAMINE SARL a su répondre à nos attentes avec efficacité et professionnalisme. Nous apprécions particulièrement la qualité du travail réalisé, le respect des engagements et le suivi du projet. »
+          </p>
+        </div>
+      </div>
+
+      <!-- CLIENT 3 - WOMAN -->
+      <div class="col-lg-4 col-12">
+        <div class="featured-block">
+          <div class="d-flex align-items-center mb-3">
+            <img
+              src="https://images.unsplash.com/photo-1757140448472-40472d3811e2?auto=format&fit=crop&w=400&h=400&q=85"
+              class="avatar-image img-fluid"
+              alt="Portrait of African woman"
+              loading="lazy"
+            />
+
+            <div class="ms-3">
+              <h4 class="mb-0">Grace Ndlovu</h4>
+              <div class="reviews-icons mb-1">
+                <i class="bi-star-fill"></i>
+                <i class="bi-star-fill"></i>
+                <i class="bi-star-fill"></i>
+                <i class="bi-star-fill"></i>
+                <i class="bi-star-fill"></i>
+              </div>
+            </div>
+          </div>
+
+          <p class="textP">
+            « Une entreprise sérieuse et fiable, offrant des solutions adaptées à nos besoins. La qualité des équipements fournis et le professionnalisme de leur équipe nous ont pleinement satisfaits. Nous recommandons leurs services. »
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+      <section class="partners-section">
+        <br>
+<br><br>
+<br><br>
+<br>
+        <div class="container">
+          <div class="row justify-content-center align-items-center">
+            <div class="col-lg-12 col-12">
+              <h4 class="partners-section-title bg-black shadow-lg">
+               Nos partenaires officiels
+              </h4>
+            </div>
+
+            <div class="col-lg-2 col-md-4 col-6">
+              <img  style="width: 100%;"
+                src="images/partners/gecamine.svg"
+                class="partners-image img-fluid"
+              />
+            </div>
+
+            <div class="col-lg-2 col-md-4 col-6">
+              <img style="width: 100%;"
+                src="images/partners/kico.png"
+                class="partners-image img-fluid"
+              />
+            </div>
+
+            <div class="col-lg-2 col-md-4 col-6">
+              <img style="width: 40%;"
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Coat_of_arms_of_the_Democratic_Republic_of_the_Congo_(with_background).svg"
+                class="partners-image img-fluid"
+              />
+              Etat Congolaise
+            </div>
+
+            
+          </div>
+        </div>
+      </section>
+    </main>
+    
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12 col-12 d-flex align-items-center mb-4 pb-2">
+            <div>
+              <img src="images/logo.png" class="logo img-fluid" alt="" />
+            </div>
+
+            <!-- <ul class="footer-menu d-flex flex-wrap ms-5">
+              <li class="footer-menu-item">
+                <a href="#" class="footer-menu-link">About Us</a>
+              </li>
+
+              <li class="footer-menu-item">
+                <a href="#" class="footer-menu-link">Blog</a>
+              </li>
+
+              <li class="footer-menu-item">
+                <a href="#" class="footer-menu-link">Reviews</a>
+              </li>
+
+              <li class="footer-menu-item">
+                <a href="#" class="footer-menu-link">Contact</a>
+              </li>
+            </ul> -->
+          </div>
+
+          <div class="col-lg-5 col-12 mb-4 mb-lg-0">
+            <h5 class="site-footer-title mb-3">Nos Services</h5>
+
+            <ul class="footer-menu">
+              <li class="footer-menu-item">
+                <a href="#geo" class="footer-menu-link">
+                  <i
+                    class="bi-chevron-double-right footer-menu-link-icon me-2"
+                  ></i>
+                  Geologie
+                </a>
+              </li>
+
+              <li class="footer-menu-item">
+                <a href="#forage" class="footer-menu-link">
+                  <i
+                    class="bi-chevron-double-right footer-menu-link-icon me-2"
+                  ></i>
+                  Forage
+                </a>
+              </li>
+
+            
+              
+            </ul>
+          </div>
+
+          <div class="col-lg-4 col-md-6 col-12 mb-4 mb-lg-0 mb-md-0">
+            <h5 class="site-footer-title mb-3">Bureau</h5>
+
+            <p class="text-white d-flex mt-3 mb-2">
+              <i class="bi-geo-alt-fill me-2"></i>
+              adress Bureau
+            </p>
+
+            <p class="text-white d-flex mb-2">
+              <i class="bi-telephone-fill me-2"></i>
+
+              <a href="tel: +243 894 868 457 " class="site-footer-link">
+                 +243 894 868 457 
+              </a>
+            </p>
+            <p class="text-white d-flex mb-2">
+              <i class="bi-telephone-fill me-2"></i>
+
+              <a href="tel: +243 834 758 453 " class="site-footer-link">
+                  +243 834 758 453
+              </a>
+            </p>
+  <p class="text-white d-flex mb-2">
+              <i class="bi-telephone-fill me-2"></i>
+
+              <a href="tel:+243 993 331 166  " class="site-footer-link">
+                +243 993 331 166
+              </a>
+            </p>
+            <p class="text-white d-flex">
+              <i class="bi-envelope-fill me-2"></i>
+
+              <a href="mailto:info@company.com" class="site-footer-link">
+                info@ayamine.com
+              </a>
+            </p>
+
+            <ul class="social-icon mt-4">
+              <li class="social-icon-item">
+                <a href="" class="social-icon-link button button--skoll">
+                  <span></span>
+                  <span class="bi-twitter"></span>
+                </a>
+              </li>
+
+              <li class="social-icon-item">
+                <a href="#" onclick="return false;" class="social-icon-link button button--skoll">
+                  <span></span>
+                  <span class="bi-facebook"></span>
+                </a>
+              </li>
+
+              <li class="social-icon-item">
+                <a href="#" onclick="return false;" class="social-icon-link button button--skoll">
+                  <span></span>
+                  <span class="bi-instagram"></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6 col-6 mt-3 mt-lg-0 mt-md-0">
+            <div class="featured-block">
+              <h5 class="text-white mb-3">Heures de service</h5>
+
+              <strong class="d-block text-white mb-1">Lun - Ven</strong>
+
+              <p class="text-white mb-3">08h00 - 17h30</p>
+
+              <strong class="d-block text-white mb-1">Sam</strong>
+
+              <p class="text-white mb-0">06:00 - 14:30</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-footer-bottom">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-6 col-12">
+              <p class="copyright-text mb-0">
+                Copyright © 2026 ayamine ...
+              </p>
+            </div>
+
+            <!-- <div class="col-lg-6 col-12 text-end">
+              <p class="copyright-text mb-0">
+                // Conçu par
+                <a href="https://www.webfuturize.com" target="_parent">webfuturize</a>
+                //
+              </p>
+            </div> -->
+          </div>
+        </div>
+      </div>
+    </footer> 
+
+    <!-- JAVASCRIPT FILES -->
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery.backstretch.min.js"></script>
+    <script src="js/counter.js"></script>
+    <script src="js/countdown.js"></script>
+    <script src="js/init.js"></script>
+    <script src="js/modernizr.js"></script>
+    <script src="js/animated-headline.js"></script>
+    <script src="js/custom.js"></script>
+    <script>
+const { animate, inView } = window.Motion;
+
+const items = document.querySelectorAll('.gallery-item');
+
+// FRAMER MOTION ENTRANCE ANIMATION
+
+items.forEach((item, index) => {
+  item.style.opacity = 0;
+
+  inView(item, () => {
+    animate(item,
+      {
+        opacity: [0, 1],
+        y: [40, 0]
+      },
+      {
+        duration: 0.7,
+        delay: (index % 3) * 0.12,
+        ease: 'easeOut'
+      }
+    );
+  }, { once: true });
+});
+
+// FILTER SYSTEM
+
+const filters = document.querySelectorAll('.filters button');
+
+filters.forEach(button => {
+  button.addEventListener('click', () => {
+
+    filters.forEach(btn => btn.classList.remove('active'));
+    button.classList.add('active');
+
+    const category = button.dataset.filter;
+
+    items.forEach(item => {
+      const show =
+        category === 'all' ||
+        item.dataset.category === category;
+
+      if (show) {
+        item.classList.remove('hidden');
+
+        animate(item,
+          { opacity: [0, 1], y: [20, 0] },
+          { duration: 0.4 }
+        );
+      } else {
+        item.classList.add('hidden');
+      }
+    });
+  });
+});
+
+// LIGHTBOX SYSTEM
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const caption = document.getElementById('lightbox-caption');
+
+let currentIndex = 0;
+
+function getVisibleItems() {
+  return [...items].filter(item =>
+    !item.classList.contains('hidden')
+  );
+}
+
+function openLightbox(item) {
+  const visible = getVisibleItems();
+  currentIndex = visible.indexOf(item);
+  showImage();
+  lightbox.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function showImage() {
+  const visible = getVisibleItems();
+  const item = visible[currentIndex];
+
+  if (!item) return;
+
+  lightboxImg.src = item.querySelector('img').src;
+  caption.textContent = item.querySelector('h3').textContent;
+}
+
+function closeLightbox() {
+  lightbox.classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+items.forEach(item => {
+  item.addEventListener('click', () => openLightbox(item));
+});
+
+document.querySelector('.close').onclick = closeLightbox;
+
+document.querySelector('.next').onclick = () => {
+  const visible = getVisibleItems();
+  currentIndex = (currentIndex + 1) % visible.length;
+  showImage();
+};
+
+document.querySelector('.prev').onclick = () => {
+  const visible = getVisibleItems();
+  currentIndex =
+    (currentIndex - 1 + visible.length) % visible.length;
+  showImage();
+};
+
+lightbox.addEventListener('click', e => {
+  if (e.target === lightbox) closeLightbox();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLightbox();
+
+  if (!lightbox.classList.contains('show')) return;
+
+  if (e.key === 'ArrowRight') {
+    document.querySelector('.next').click();
+  }
+
+  if (e.key === 'ArrowLeft') {
+    document.querySelector('.prev').click();
+  }
+});
+</script>
+<script>
+const whatsappBtn = document.getElementById("whatsappBtn");
+const whatsappOptions = document.getElementById("whatsappOptions");
+
+whatsappBtn.addEventListener("click", () => {
+
+    whatsappOptions.classList.toggle("active");
+    whatsappBtn.classList.toggle("active");
+
+});
+
+// Close when clicking outside
+document.addEventListener("click", (e) => {
+
+    if (!e.target.closest(".whatsapp-container")) {
+        whatsappOptions.classList.remove("active");
+        whatsappBtn.classList.remove("active");
+    }
+
+});
+</script>
+  </body>
+</html>
